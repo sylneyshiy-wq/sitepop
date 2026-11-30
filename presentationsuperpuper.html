@@ -1,0 +1,431 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Информатика и компьютерные технологии — состав, структура, принципы</title>
+<style>
+  :root{
+    --bg:#0b1220;
+    --panel:#111a2e;
+    --panel-2:#16233d;
+    --line:#22345a;
+    --text:#e8eefc;
+    --muted:#9fb0d0;
+    --accent:#4fc3f7;
+    --accent-2:#7c9cff;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(79,195,247,.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(124,156,255,.15), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    line-height:1.55;
+  }
+
+  /* ===== ШАПКА ===== */
+  header.hero{
+    padding:64px 24px 48px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(79,195,247,.08), transparent);
+  }
+  header.hero h1{
+    margin:0 0 8px;
+    font-size:clamp(28px, 4vw, 48px);
+    letter-spacing:.5px;
+  }
+  header.hero p.sub{
+    margin:0 auto;
+    max-width:760px;
+    color:var(--muted);
+    font-size:clamp(15px, 1.6vw, 19px);
+  }
+  .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  .chip{
+    padding:8px 16px;border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--panel);
+    color:var(--accent);
+    font-weight:600;font-size:14px;
+  }
+
+  /* ===== НАВИГАЦИЯ ===== */
+  nav.toc{
+    position:sticky;top:0;z-index:10;
+    background:rgba(11,18,32,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:10px 16px;
+    display:flex;gap:8px;overflow-x:auto;
+  }
+  nav.toc a{
+    color:var(--muted);text-decoration:none;white-space:nowrap;
+    font-size:13px;padding:6px 10px;border-radius:8px;
+    border:1px solid transparent;
+  }
+  nav.toc a:hover{color:var(--accent);border-color:var(--line);background:var(--panel)}
+
+  /* ===== КОНТЕНТ ===== */
+  main{max-width:1100px;margin:0 auto;padding:32px 20px 80px}
+  section{
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 28px 24px;
+    margin-bottom:24px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  section h2{
+    margin:0 0 16px;
+    font-size:clamp(20px, 2.4vw, 26px);
+    color:#fff;
+    display:flex;align-items:center;gap:12px;
+  }
+  section h2 .num{
+    flex:0 0 auto;
+    width:34px;height:34px;border-radius:10px;
+    display:grid;place-items:center;
+    background:rgba(79,195,247,.15);
+    color:var(--accent);
+    font-size:15px;font-weight:700;
+    border:1px solid rgba(79,195,247,.35);
+  }
+  section .lead{color:var(--muted);margin:0 0 18px}
+  ul.bullets{margin:0;padding-left:0;list-style:none}
+  ul.bullets li{
+    position:relative;
+    padding:10px 14px 10px 38px;
+    margin-bottom:8px;
+    background:rgba(255,255,255,.02);
+    border:1px solid rgba(255,255,255,.05);
+    border-radius:10px;
+  }
+  ul.bullets li::before{
+    content:"";
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:9px;height:9px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 4px rgba(79,195,247,.15);
+  }
+  ul.bullets li b{color:#fff}
+
+  /* ===== СХЕМЫ ===== */
+  .diagram{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:12px;margin:18px 0 6px;
+  }
+  .diagram .box{
+    text-align:center;
+    padding:16px 12px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:var(--panel);
+    font-weight:600;
+    color:var(--accent);
+    position:relative;
+  }
+  .diagram .box small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+
+  /* ===== КАРТИНКИ ===== */
+  .img-container {
+    margin: 18px 0;
+    text-align: center;
+  }
+  .img-container img {
+    max-width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    background: #000;
+  }
+
+  /* ===== ПОДВАЛ ===== */
+  footer{
+    text-align:center;color:var(--muted);
+    font-size:13px;padding:24px;
+    border-top:1px solid var(--line);
+  }
+  footer b{color:var(--accent)}
+
+  /* ===== КНОПКА НАВЕРХ ===== */
+  #toTop{
+    position:fixed;right:18px;bottom:18px;z-index:20;
+    width:44px;height:44px;border-radius:12px;
+    border:1px solid var(--line);
+    background:var(--panel);color:var(--accent);
+    font-size:20px;cursor:pointer;
+    display:none;place-items:center;
+  }
+  #toTop:hover{background:var(--panel-2)}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <h1>Информатика и компьютерные технологии</h1>
+  <p class="sub">Состав, структура, принципы реализации и функционирование. Понятно о том, из чего состоят компьютерные системы и как они работают — от ввода данных до готового результата.</p>
+  <div class="chips">
+    <span class="chip">Состав</span>
+    <span class="chip">Структура</span>
+    <span class="chip">Принципы</span>
+    <span class="chip">Функционирование</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s1">1. Введение</a>
+  <a href="#s2">2. Что изучает</a>
+  <a href="#s3">3. История</a>
+  <a href="#s4">4. Поколения</a>
+  <a href="#s5">5. Архитектура</a>
+  <a href="#s6">6. Процессор</a>
+  <a href="#s7">7. Устройства</a>
+  <a href="#s8">8. Носители</a>
+  <a href="#s9">9. ПО</a>
+  <a href="#s10">10. ОС</a>
+  <a href="#s11">11. Утилиты</a>
+  <a href="#s12">12. Прикладное ПО</a>
+  <a href="#s13">13. Интернет</a>
+  <a href="#s14">14. Безопасность</a>
+  <a href="#s15">15. Итоги</a>
+</nav>
+
+<main>
+
+  <!-- Слайд 1 -->
+  <section id="s1">
+    <h2><span class="num">01</span> Информатика и компьютерные технологии</h2>
+    <div class="img-container">
+      <marquee behavior ="alternate" direction="left"><img src="https://s.fotora.ru/6d655d5492f2e9d0.png" alt="Слайд 1"></marquee>
+    </div>
+    <ul class="bullets">
+      <li>Информатика изучает способы <b>получения, хранения, обработки и передачи информации</b>.</li>
+      <li>Компьютер — <b>универсальное устройство</b> для работы с информацией.</li>
+      <li>Современные технологии используются <b>в учёбе, работе и повседневной жизни</b>.</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 2 -->
+  <section id="s2">
+    <h2><span class="num">02</span> Что изучает информатика</h2>
+    <div class="img-container">
+      <marquee behavior ="alternate" direction="left"><img src="https://s.fotora.ru/e260f779750a9a19.png" alt="Слайд 2"></marquee>
+    </div>
+    <ul class="bullets">
+      <li><b>Информация</b> и способы её представления.</li>
+      <li><b>Компьютерные устройства</b> и программное обеспечение.</li>
+      <li><b>Алгоритмы</b>, обработка данных и информационные сети.</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 3 -->
+  <section id="s3">
+    <h2><span class="num">03</span> История развития вычислительной техники</h2>
+    <div class="img-container">
+      <marquee behavior ="alternate" direction="left"><img src="https://s.fotora.ru/226727d9e92fd78d.png" alt="Слайд 3"></marquee>
+    </div>
+    <ul class="bullets">
+      <li>Счётные приспособления постепенно сменялись <b>механическими вычислительными машинами</b>.</li>
+      <li>Первые электронные компьютеры <b>занимали целые помещения</b>.</li>
+      <li>Сегодня мощные компьютеры помещаются <b>на столе и даже в кармане</b>.</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 4 -->
+  <section id="s4">
+    <h2><span class="num">04</span> Поколения компьютеров</h2>
+    <div class="img-container">
+      <marquee behavior ="alternate" direction="left"><img src="https://s.fotora.ru/f5ea6bbcb39b6378.png" alt="Слайд 4"></marquee>
+    </div>
+    <ul class="bullets">
+      <li>Ранние поколения использовали <b>электронные лампы</b>.</li>
+      <li>Затем появились <b>транзисторы и интегральные схемы</b>.</li>
+      <li>Современная техника основана на <b>микропроцессорах</b> и развитых электронных компонентах.</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 5 -->
+  <section id="s5">
+    <h2><span class="num">05</span> Архитектура персонального компьютера</h2>
+    <div class="img-container">
+      <marquee behavior ="alternate" direction="left"><img src="https://s.fotora.ru/847f06c38fac820d.png" alt="Слайд 5"></marquee>
+    </div>
+    <ul class="bullets">
+      <li><b>Архитектура</b> описывает основные части компьютера и их взаимодействие.</li>
+      <li>К ключевым компонентам относятся <b>процессор, память, устройства ввода и вывода</b>.</li>
+      <li>Все компоненты работают совместно, <b>выполняя команды программ</b>.</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 6 -->
+  <section id="s6">
+    <h2><span class="num">06</span> Процессор и память</h2>
+    <div class="img-container">
+      <marquee behavior ="alternate" direction="left"><img src="https://s.fotora.ru/ec2b204dd26bb5d8.png" alt="Слайд 6"></marquee>
+    </div>
+    <ul class="bullets">
+      <li><b>Процессор</b> выполняет команды и обрабатывает данные.</li>
+      <li><b>Оперативная память</b> временно хранит данные и программы во время работы.</li>
+      <li><b>Накопители</b> сохраняют данные длительное время.</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 7 -->
+  <section id="s7">
+    <h2><span class="num">07</span> Устройства компьютера</h2>
+    <div class="img-container">
+     <marquee behavior ="alternate" direction="left"> <img src="https://s.fotora.ru/7ab28ad14a6b9222.png" alt="Слайд 7"></marquee>
+    </div>
+    <ul class="bullets">
+      <li><b>Устройства ввода:</b> клавиатура, мышь, микрофон, сканер.</li>
+      <li><b>Устройства вывода:</b> монитор, принтер, колонки.</li>
+      <li><b>Системный блок</b> содержит основные внутренние компоненты компьютера.</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 8 -->
+  <section id="s8">
+    <h2><span class="num">08</span> Носители и единицы информации</h2>
+    <div class="img-container">
+      <marquee behavior ="alternate" direction="left"><img src="https://s.fotora.ru/7ab28ad14a6b9222.png" alt="Слайд 8"></marquee>
+    </div>
+    <ul class="bullets">
+      <li><b>Бит</b> — минимальная единица информации.</li>
+      <li><b>8 бит</b> составляют 1 байт.</li>
+      <li>Для измерения больших объёмов используют <b>килобайты, мегабайты, гигабайты и терабайты</b>.</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 9 -->
+  <section id="s9">
+    <h2><span class="num">09</span> Программное обеспечение</h2>
+    <div class="img-container">
+      <marquee behavior ="alternate" direction="left"><img src="https://s.fotora.ru/be1c17e348774947.png" alt="Слайд 9"></marquee>
+    </div>
+    <ul class="bullets">
+      <li><b>Программное обеспечение</b> — совокупность программ компьютера.</li>
+      <li>Оно обеспечивает работу устройств и помогает пользователю <b>решать задачи</b>.</li>
+      <li>Выделяют <b>системное, прикладное и инструментальное</b> программное обеспечение.</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 10 -->
+  <section id="s10">
+    <h2><span class="num">10</span> Операционная система</h2>
+    <div class="img-container">
+      <marquee behavior ="alternate" direction="left"><https://s.fotora.ru/be1c17e348774947.png" alt="Слайд 10"></marquee>
+    </div>
+    <ul class="bullets">
+      <li><b>Операционная система</b> управляет ресурсами компьютера.</li>
+      <li>Она обеспечивает <b>запуск программ</b> и взаимодействие с устройствами.</li>
+      <li>Примеры: <b>Windows, Linux, macOS, Android</b>.</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 11 -->
+  <section id="s11">
+    <h2><span class="num">11</span> Служебные программы и антивирусы</h2>
+    <div class="img-container">
+      <marquee behavior ="alternate" direction="left"><img src="https://s.fotora.ru/2a576f7983b96fa6.png" alt="Слайд 11"></marquee>
+    </div>
+    <ul class="bullets">
+      <li><b>Служебные программы</b> помогают обслуживать и настраивать компьютер.</li>
+      <li>Они могут выполнять <b>диагностику, очистку и резервное копирование</b>.</li>
+      <li><b>Антивирусы</b> обнаруживают, блокируют и помогают удалять вредоносные программы.</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 12 -->
+  <section id="s12">
+    <h2><span class="num">12</span> Прикладное программное обеспечение</h2>
+    <div class="img-container">
+      <marquee behavior ="alternate" direction="left"><img src="https://s.fotora.ru/1962a17b868ef7c4.png" alt="Слайд 12"></marquee>
+    </div>
+    <ul class="bullets">
+      <li><b>Текстовые редакторы и табличные процессоры</b> помогают работать с документами и данными.</li>
+      <li><b>Графические редакторы</b> используются для создания и обработки изображений.</li>
+      <li><b>Браузеры, медиаплееры и учебные программы</b> решают повседневные задачи.</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 13 -->
+  <section id="s13">
+    <h2><span class="num">13</span> Интернет и передача данных</h2>
+    <div class="img-container">
+      <marquee behavior ="alternate" direction="left"><img src="https://s.fotora.ru/492b6b19f3b38694.png" alt="Слайд 13"></marquee>
+    </div>
+    <ul class="bullets">
+      <li><b>Интернет</b> объединяет множество компьютерных сетей по всему миру.</li>
+      <li>Сети позволяют обмениваться <b>сообщениями, файлами и другой информацией</b>.</li>
+      <li>Для доступа к интернету используют <b>сетевое оборудование и программы</b>.</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 14 -->
+  <section id="s14">
+    <h2><span class="num">14</span> Информационная безопасность</h2>
+    <div class="img-container">
+     <marquee behavior ="alternate" direction="left"> <img src="https://s.fotora.ru/df7f892ba44719ec.png" alt="Слайд 14"></marquee>
+    </div>
+    <ul class="bullets">
+      <li>Используйте <b>сложные и уникальные пароли</b>.</li>
+      <li>Не открывайте <b>подозрительные ссылки и вложения</b>.</li>
+      <li>Обновляйте программы и используйте <b>средства защиты, включая антивирус</b>.</li>
+    </ul>
+  </section>
+
+  <!-- Слайд 15 -->
+  <section id="s15">
+    <h2><span class="num">15</span> Итоги</h2>
+    <div class="img-container">
+      <marquee behavior ="alternate" direction="left"><img src="https://s.fotora.ru/7005bdec2898e51f.png" alt="Слайд 15"></marquee>
+    </div>
+    <ul class="bullets">
+      <li>Компьютер состоит из <b>взаимосвязанных аппаратных компонентов</b>.</li>
+      <li>Программное обеспечение <b>управляет устройствами</b> и помогает выполнять задачи.</li>
+      <li>Знание основ информатики помогает <b>безопасно и эффективно использовать технологии</b>.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+</footer>
+
+<button id="toTop" title="Наверх">↑</button>
+
+<script>
+  // Кнопка "наверх"
+  const btn = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    btn.style.display = window.scrollY > 400 ? 'grid' : 'none';
+  });
+  btn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  // Подсветка активного раздела в меню
+  const links = [...document.querySelectorAll('nav.toc a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.style.color = '');
+        const active = links[sections.indexOf(e.target)];
+        if (active) active.style.color = 'var(--accent)';
+      }
+    });
+  }, {rootMargin:'-40% 0px -55% 0px'});
+  sections.forEach(s => s && io.observe(s));
+</script>
+
+</body>
+</html>
